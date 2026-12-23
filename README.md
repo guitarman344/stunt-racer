@@ -1,4 +1,4 @@
-# Stunt Racer
+# Saltapista
 
 **🇮🇹 Italiano** · [🇬🇧 English](#english)
 
@@ -48,9 +48,13 @@ Motore 3D scritto in WebGL2 senza librerie: ombre, cielo e nuvole, nebbia, bagli
 
 ### Piste
 
-- **Dorso di Mulo** (colline al pomeriggio): gobbe in serie e un dosso enorme poco dopo la partenza.
+Tutte disegnate per questo gioco.
+
+- **Vigna Alta** (colline al pomeriggio): gobbe in serie e un dosso enorme poco dopo la partenza.
 - **Il Ponte Rotto** (canyon al tramonto): due rampe sul vuoto, servono almeno 30 m/s per passare.
-- **Montagne Russe** (montagna innevata di notte): saliscendi ripidi, un trampolino e un tratto finale a dentiera.
+- **Notte Polare** (montagna innevata di notte): saliscendi, uno stacco nel buio e gobbe fitte.
+- **La Frana** (altipiani di roccia): due salite, due tuffi e una esse stretta.
+- **Il Faro** (sul mare): onde lunghe e un molo spezzato.
 
 ---
 
@@ -104,9 +108,13 @@ A 3D engine written in WebGL2 with no libraries: shadows, sky and clouds, fog, g
 
 ### Tracks
 
-- **Hump Back** (*Dorso di Mulo*, hills in the afternoon): a series of bumps and a huge crest just after the start.
+All designed for this game.
+
+- **High Vineyard** (*Vigna Alta*, hills in the afternoon): a series of bumps and a huge crest just after the start.
 - **The Broken Bridge** (*Il Ponte Rotto*, canyon at sunset): two ramps over a gap, you need at least 30 m/s to make it across.
-- **Roller Coaster** (*Montagne Russe*, snowy mountain at night): steep climbs and drops, a ski jump and a washboard final section.
+- **Polar Night** (*Notte Polare*, snowy mountain at night): climbs and drops, a take-off into the dark and tight bumps.
+- **The Landslide** (*La Frana*, rock plateaus): two climbs, two plunges and a tight S-bend.
+- **The Lighthouse** (*Il Faro*, over the sea): long swells and a snapped pier.
 
 ---
 
