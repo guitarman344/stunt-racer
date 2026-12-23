@@ -14,8 +14,8 @@ Un solo file HTML, nessuna dipendenza: puoi anche scaricare `index.html` e aprir
 
 | Tasto | Azione |
 |---|---|
-| ↑ / W | accelera |
-| ↓ / S | frena |
+| ↑ / W | accelera (resta inserito) |
+| ↓ / S | frena; da fermo, retromarcia |
 | ← → / A D | sterza (solo a terra) |
 | ↑ + Spazio | turbo (riserva limitata, circa 9 s per gara) |
 | P | pausa |
@@ -30,9 +30,17 @@ Dal menu apri il **Garage** e scegli tra tre auto: **Saetta** (equilibrata), **G
 
 ### Fisica
 
-Ispirata all'originale: ogni ruota ha la sua sospensione (molla, ammortizzatore e tampone di fine corsa), l'aderenza dipende dal carico sulle gomme, in curva le gomme "strisciano" e rallentano l'auto, e in volo l'auto conserva la rotazione che aveva al decollo. Le curve sono sopraelevate: la pista si inclina verso l'interno e aiuta a girare. Gli atterraggi che mandano la sospensione a fine corsa danneggiano il telaio. Alla partenza, e quando si cade, una gru cala l'auto in pista appesa alle catene. Il motore cambia suono col carico, le gomme stridono quando perdono aderenza e il telaio scricchiola nelle curve e nelle compressioni più dure.
+Segue il comportamento di *Stunt Car Racer* per come è documentato, con codice scritto da zero:
 
-Dalla versione di dicembre 2026 anteriore e posteriore hanno ciascuno il proprio angolo di deriva (sottosterzo, sovrasterzo, derapata), ci sono barre antirollio, scia, contatti che dipendono dal peso delle auto, e in volo gas e freno alzano o abbassano il muso. Lo **sterzo assistito** è pensato per la tastiera: i tasti scelgono di quanto spostarsi rispetto alla pista. Si può spegnere dal menu.
+- **Tre punti di sospensione**, due davanti e uno al centro dietro, morbidi e con fine corsa.
+- **Una sola riserva di presa**, proporzionale al peso sulle gomme: finché basta l'auto va dove punta, oltre scivola. In curva le gomme frenano l'auto.
+- **In volo non si corregge**: niente sterzo, gas o freno. Conta come stacchi.
+- **Curve sopraelevate**, che aiutano a girare.
+- **Danni** dalle botte in atterraggio e dalle curve prese troppo al limite.
+- **Acceleratore inserito**: basta un tocco. Il freno, da fermo, fa da retromarcia.
+- **Gru**: cala l'auto alla partenza e dopo una caduta; in quel caso ti sganci con il turbo.
+
+Lo **sterzo assistito** è un'aggiunta nostra per la tastiera; si può spegnere dal menu, come l'acceleratore inserito.
 
 ### Grafica
 
@@ -62,8 +70,8 @@ A single HTML file with no dependencies: you can also download `index.html` and 
 
 | Key | Action |
 |---|---|
-| ↑ / W | accelerate |
-| ↓ / S | brake |
+| ↑ / W | accelerate (stays on) |
+| ↓ / S | brake; reverse when stopped |
 | ← → / A D | steer (only on the ground) |
 | ↑ + Space | turbo (limited supply, about 9 s per race) |
 | P | pause |
@@ -78,9 +86,17 @@ Open the **Garage** from the menu and pick one of three cars: **Saetta** (balanc
 
 ### Physics
 
-Inspired by the original: each wheel has its own suspension (spring, damper and bump stop), grip depends on tyre load, tyres scrub and slow the car in corners, and in the air the car keeps the rotation it had at take-off. Corners are banked: the track tilts inwards and helps the car turn. Landings that bottom out the suspension damage the chassis. At the start, and after a fall, a crane lowers the car onto the track on chains. The engine note changes with load, tyres squeal when they lose grip and the chassis creaks in hard corners and compressions.
+It follows the documented behaviour of *Stunt Car Racer*, with code written from scratch:
 
-Since December 2026 the front and rear axles each have their own slip angle (understeer, oversteer, slides), and there are anti-roll bars, slipstreaming, contacts that depend on each car's weight, and in the air throttle and brake lift or lower the nose. **Assisted steering** is designed for the keyboard: the keys choose how far to move relative to the track. You can turn it off in the menu.
+- **Three suspension points**, two at the front and one in the middle at the rear, soft and with bump stops.
+- **A single grip budget**, proportional to the weight on the tyres: while it lasts the car goes where it points, beyond it the car slides. Tyres slow the car in corners.
+- **No corrections in the air**: no steering, throttle or brake. How you take off is what counts.
+- **Banked corners** that help the car turn.
+- **Damage** from hard landings and from corners taken too close to the limit.
+- **Latched throttle**: one tap is enough. When stopped, the brake works as reverse.
+- **Crane**: it lowers the car at the start and after a fall; in that case you release yourself with the turbo.
+
+**Assisted steering** is our own addition for the keyboard; it can be turned off in the menu, and so can the latched throttle.
 
 ### Graphics
 
