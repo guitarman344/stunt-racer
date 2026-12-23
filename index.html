@@ -57,6 +57,7 @@ h2{font-family:var(--font-d);font-size:clamp(24px,6vw,38px);margin:0;letter-spac
 #touch button.on{background:rgba(255,178,26,.5)}
 #mute{all:unset;cursor:pointer;font-family:var(--font-d);font-size:11px;color:var(--mute);padding:6px 8px;border:1px solid var(--line);background:rgba(10,12,18,.6)}
 #mute{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px}
+.overlay>.card{margin:auto}
 .card.wide{max-width:980px}
 .ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .ghead .btn{font-size:15px;padding:9px 18px}
@@ -87,6 +88,9 @@ h2{font-family:var(--font-d);font-size:clamp(24px,6vw,38px);margin:0;letter-spac
 .mycar span{color:var(--ink)}
 @media (prefers-reduced-motion: reduce){.sbar b{transition:none}}
 @media (prefers-reduced-motion: reduce){.btn:active{transform:none}}
+.lang{float:right;display:flex;gap:4px}
+.lang button{font:600 13px var(--font-m);min-height:36px;padding:4px 10px;border:1px solid #4a5160;background:none;color:#c9cdd6;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#14161c}
 </style>
 </head>
 <body>
@@ -104,6 +108,7 @@ h2{font-family:var(--font-d);font-size:clamp(24px,6vw,38px);margin:0;letter-spac
 
   <div class="overlay" id="menu">
     <div class="card">
+      <div class="lang" data-lang-switch data-no-lang></div>
       <h1>STUNT<br>RACER</h1>
       <p class="sub">Pista sopraelevata, nessun guardrail. Tre giri contro un avversario: prendi le rampe abbastanza veloce da saltare, atterra senza spaccare il telaio e non finire di sotto.</p>
       <div class="label">Scegli la pista</div>
@@ -163,6 +168,160 @@ h2{font-family:var(--font-d);font-size:clamp(24px,6vw,38px);margin:0;letter-spac
   </div>
 </div>
 
+<script>
+/* English texts. Keys are the Italian originals. */
+window.LANG_EN = {
+  html: {
+  "pausa · <kbd>M</kbd> audio": "pause · <kbd>M</kbd> sound"
+},
+  text: {
+  "Vista dall'abitacolo": "View from the cockpit",
+  "Sinistra": "Left",
+  "Destra": "Right",
+  "Freno": "Brake",
+  "FRENO": "BRAKE",
+  "GAS": "GAS",
+  "Pista sopraelevata, nessun guardrail. Tre giri contro un avversario: prendi le rampe abbastanza veloce da saltare, atterra senza spaccare il telaio e non finire di sotto.": "Elevated track, no guardrails. Three laps against one opponent: hit the ramps fast enough to jump, land without wrecking the chassis and don't fall off.",
+  "Scegli la pista": "Choose a track",
+  "accelera": "accelerate",
+  "frena": "brake",
+  "sterza (a terra soltanto)": "steer (only on the ground)",
+  "Spazio": "Space",
+  "turbo: tienili premuti insieme, la riserva dura circa 9 secondi per gara": "turbo: hold them together, the supply lasts about 9 seconds per race",
+  "Sterzo assistito: l'auto si raddrizza da sola quando non sterzi": "Assisted steering: the car straightens itself when you are not steering",
+  "PARTENZA": "START",
+  "La tua auto:": "Your car:",
+  "FATTO": "DONE",
+  "Auto in 3D sulla pedana: trascina per ruotarla": "3D car on the turntable: drag to rotate it",
+  "Trascina per girare l'auto.": "Drag to rotate the car.",
+  "Auto": "Car",
+  "VITTORIA": "YOU WIN",
+  "RIPROVA": "RETRY",
+  "PAUSA": "PAUSED",
+  "RIPRENDI": "RESUME",
+  "Dorso di Mulo": "Hump Back",
+  "Gobbe in serie e un dosso enorme poco dopo la partenza.": "A series of bumps and a huge crest just after the start.",
+  "Il Ponte Rotto": "The Broken Bridge",
+  "Due rampe che finiscono nel vuoto. Sotto i 30 m/s non arrivi dall'altra parte.": "Two ramps ending in thin air. Below 30 m/s you won't reach the other side.",
+  "Montagne Russe": "Roller Coaster",
+  "Saliscendi ripidi, un trampolino e un tratto finale a dentiera.": "Steep climbs and drops, a ski jump and a washboard final section.",
+  "SEI CADUTO": "YOU FELL OFF",
+  "ATTERRAGGIO DURISSIMO": "BRUTAL LANDING",
+  "ATTERRAGGIO DURO": "HARD LANDING",
+  "LA GRU TI RIMETTE IN PISTA — TELAIO +14%": "CRANE PUTS YOU BACK — DAMAGE +14%",
+  "Equilibrata: buona velocità e tenuta onesta. Il punto di partenza giusto.": "Balanced: good speed and honest grip. The right place to start.",
+  "Leggera e scattante: accelera forte e cambia direzione in fretta, ma vola di più e il telaio è delicato.": "Light and nimble: it accelerates hard and changes direction quickly, but it flies further and the chassis is fragile.",
+  "Pesante e potente: imprendibile sul dritto, pigra in curva, telaio robustissimo.": "Heavy and powerful: uncatchable on the straights, lazy in corners, very tough chassis.",
+  "Cambio": "Gearing",
+  "Corto": "Short",
+  "Normale": "Normal",
+  "Lungo": "Long",
+  "Più spunto in uscita di curva, velocità massima più bassa.": "More punch out of corners, lower top speed.",
+  "Compromesso tra spunto e velocità.": "A balance of punch and speed.",
+  "Più velocità nei rettilinei, ripresa più lenta.": "Faster on the straights, slower pick-up.",
+  "Assetto": "Suspension",
+  "Morbido": "Soft",
+  "Medio": "Medium",
+  "Rigido": "Stiff",
+  "Assorbe i salti e rimbalza, ma in curva l'auto si inclina di più.": "Absorbs jumps and bounces, but the car leans more in corners.",
+  "Compromesso tra comfort sui salti e precisione.": "A balance of comfort over jumps and precision.",
+  "Preciso in curva, ma gli atterraggi pesanti fanno più danni.": "Precise in corners, but heavy landings do more damage.",
+  "Gomme": "Tyres",
+  "Dure": "Hard",
+  "Medie": "Medium",
+  "Morbide": "Soft",
+  "Meno presa, ma in curva l'auto perde poca velocità.": "Less grip, but the car loses little speed in corners.",
+  "Compromesso tra presa e scorrevolezza.": "A balance of grip and low drag.",
+  "Molta presa, ma in curva frenano di più l'auto.": "Lots of grip, but they slow the car more in corners.",
+  "Alettone": "Rear wing",
+  "Basso": "Low",
+  "Alto": "High",
+  "Poca deportanza: più veloce, meno incollato alla pista.": "Little downforce: faster, less glued to the track.",
+  "Compromesso tra velocità e tenuta.": "A balance of speed and grip.",
+  "Più tenuta alle alte velocità, ma più resistenza all'aria.": "More grip at high speed, but more air resistance.",
+  "Velocità max": "Top speed",
+  "Accelerazione": "Acceleration",
+  "Tenuta in curva": "Cornering grip",
+  "Assorbimento salti": "Jump absorption",
+  "Robustezza telaio": "Chassis strength",
+  "TELAIO DISTRUTTO": "CHASSIS WRECKED",
+  "SECONDO POSTO": "SECOND PLACE",
+  "Troppi atterraggi pesanti: il telaio ha ceduto. Rallenta prima delle gobbe più alte.": "Too many heavy landings: the chassis gave way. Slow down before the highest bumps.",
+  "Tempo totale": "Total time",
+  "Giro migliore": "Best lap",
+  "Danni telaio": "Chassis damage",
+  "ULTIMO GIRO": "FINAL LAP",
+  "VIA!": "GO!",
+  "CONTATTO": "CONTACT",
+  "GIRO": "LAP",
+  "TEMPO": "TIME",
+  "MIGLIORE": "BEST",
+  "TELAIO": "DAMAGE",
+  "AVVERSARIO DIETRO": "OPPONENT BEHIND"
+},
+  rules: [
+    [/^Giro migliore: (.+)$/, 'Best lap: $1'],
+    [/^GIRO (\d+)$/, 'LAP $1'],
+    [/^Giro (\d+)$/, 'Lap $1'],
+    [/^0-100 in (.+) s$/, '0-100 in $1 s'],
+    [/^Hai battuto l'avversario su (.+)\.$/, (m, a) => `You beat your opponent on ${Lang.t(a)}.`],
+    [/^L'avversario ha tagliato il traguardo prima di te su (.+)\.$/, (m, a) => `Your opponent crossed the finish line before you on ${Lang.t(a)}.`],
+    [/^(\w+) · cambio (\w+) · assetto (\w+) · gomme (\w+) · alettone (\w+)$/, (m, c, ...o) => { const w = o.slice(0, 4).map(x => Lang.t(x[0].toUpperCase() + x.slice(1)).toLowerCase()); return `${c} · ${w[0]} gearing · ${w[1]} suspension · ${w[2]} tyres · ${w[3]} wing`; }]
+  ]
+};
+</script>
+<script>
+/* Italiano / English. Il testo di base delle pagine e' in italiano; lang-en.js contiene le traduzioni.
+   window.LANG_EN = { html: { 'testo html': 'english html' }, text: { 'testo': 'text' }, rules: [[/regex/, 'sostituzione' o funzione]] }
+   Lang.t('testo') traduce una stringa; un elemento con data-no-lang non viene toccato; [data-lang-switch] riceve i pulsanti ITA / ENG. */
+(function () {
+  'use strict';
+  const KEY = 'alextech.lang';
+  const D = Object.assign({ html: {}, text: {}, rules: [] }, window.LANG_EN);
+  const ask = new URLSearchParams(location.search).get('lang');
+  let saved = null;
+  try { if (ask === 'it' || ask === 'en') localStorage.setItem(KEY, ask); saved = localStorage.getItem(KEY); } catch (e) {}
+  const lang = ask === 'it' || ask === 'en' ? ask : saved === 'it' || saved === 'en' ? saved : /^it\b/i.test(navigator.language || 'it') ? 'it' : 'en';
+  const en = lang === 'en', norm = s => s.replace(/\s+/g, ' ').trim(), ATTR = ['placeholder', 'title', 'aria-label'];
+  document.documentElement.lang = lang;
+
+  function t(s) {
+    if (!en || typeof s !== 'string') return s;
+    const k = norm(s); if (!k) return s;
+    let out = Object.prototype.hasOwnProperty.call(D.text, k) ? D.text[k] : null;
+    if (out === null) for (const [re, to] of D.rules) if (re.test(k)) { out = k.replace(re, to); break; }
+    return out === null ? s : s.match(/^\s*/)[0] + out + s.match(/\s*$/)[0];
+  }
+  function walk(n) {
+    if (n.nodeType === 3) { const v = t(n.data); if (v !== n.data) n.data = v; return; }
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.tagName) || n.closest('[data-no-lang]')) return;
+    for (const a of ATTR) if (n.hasAttribute(a)) { const o = n.getAttribute(a), v = t(o); if (v !== o) n.setAttribute(a, v); }
+    if (n.tagName === 'TEXTAREA') return;
+    if (n.children.length) { const h = D.html[norm(n.innerHTML)]; if (h !== undefined) { n.innerHTML = h; return; } }
+    [...n.childNodes].forEach(walk);
+  }
+  function set(l) { try { localStorage.setItem(KEY, l); } catch (e) {} const u = new URL(location.href); u.searchParams.set('lang', l); location.replace(u); }
+  function switches() {
+    document.querySelectorAll('[data-lang-switch]').forEach(box => {
+      box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Lingua / Language');
+      box.innerHTML = [['it', 'ITA', 'Italiano'], ['en', 'ENG', 'English']].map(([v, s, n]) => `<button type="button" lang="${v}" title="${n}" aria-pressed="${v === lang}">${s}</button>`).join('');
+      box.onclick = e => { const b = e.target.closest('button'); if (b && b.lang !== lang) set(b.lang); };
+    });
+  }
+  /* Da chiamare in fondo alla pagina, prima degli script dell'app */
+  function start() {
+    switches(); if (!en) return;
+    document.title = t(document.title); walk(document.body);
+    new MutationObserver(ms => ms.forEach(m => {
+      if (m.type === 'childList') m.addedNodes.forEach(n => n.isConnected && !(n.parentElement && n.parentElement.closest('[data-no-lang]')) && walk(n));
+      else if (m.type === 'characterData') { if (m.target.parentElement && !m.target.parentElement.closest('[data-no-lang],script,style,textarea')) walk(m.target); }
+      else if (!m.target.closest('[data-no-lang]')) { const o = m.target.getAttribute(m.attributeName), v = o && t(o); if (v !== o) m.target.setAttribute(m.attributeName, v); }
+    })).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTR });
+  }
+  window.Lang = { lang, en, t, set, start };
+})();
+Lang.start();
+</script>
 <script>
 (()=>{
 "use strict";
@@ -804,7 +963,7 @@ muteBtn.addEventListener('click',()=>{ensureAudio();toggleMute();});
 
 // ---------- Game state ----------
 const state={mode:'menu',t:0,count:0,shake:0,msgs:[],raceT:0};
-function msg(text,dur,col){state.msgs=[{text,dur,t:dur,col:col||'#f1ecdc'}];}
+function msg(text,dur,col){state.msgs=[{text:Lang.t(text),dur,t:dur,col:col||'#f1ecdc'}];}
 let assist=true;try{assist=localStorage.getItem('stuntracer.assist')!=='0';}catch(e){}
 {const el=document.getElementById('assist');el.checked=assist;el.addEventListener('change',()=>{assist=el.checked;try{localStorage.setItem('stuntracer.assist',assist?'1':'0');}catch(e){}});}
 let best={};try{best=JSON.parse(localStorage.getItem('stuntracer.best')||'{}')||{};}catch(e){best={};}
@@ -983,7 +1142,7 @@ function drawSteeringWheel(ctl){
   ctx.restore();
 }
 function bar(x,y,w,h,frac,col,label,val){
-  ctx.fillStyle='#9da2ae';ctx.font=`400 ${Math.max(9,h*0.75)}px Silkscreen, monospace`;ctx.textBaseline='bottom';ctx.fillText(label,x,y-3);
+  ctx.fillStyle='#9da2ae';ctx.font=`400 ${Math.max(9,h*0.75)}px Silkscreen, monospace`;ctx.textBaseline='bottom';ctx.fillText(Lang.t(label),x,y-3);
   ctx.textAlign='right';ctx.fillStyle='#f1ecdc';ctx.fillText(val,x+w,y-3);ctx.textAlign='left';
   ctx.fillStyle='#0c0e13';ctx.fillRect(x,y,w,h);ctx.fillStyle=col;ctx.fillRect(x+2,y+2,(w-4)*Math.max(0,Math.min(1,frac)),h-4);
   for(let i=1;i<10;i++){ctx.fillStyle='#0c0e13';ctx.fillRect(x+w*i/10,y,1.5,h);}
@@ -1002,9 +1161,9 @@ function drawDash(){
   const lap=Math.min(LAPS,Math.max(1,c.maxLap+1));const pos=(c.dist>=ai.dist||(c.finishT!=null&&(ai.finishT==null||c.finishT<ai.finishT)))?1:2;
   ctx.font=`600 ${Math.max(11,big*0.36)}px "IBM Plex Mono", monospace`;ctx.fillStyle='#f1ecdc';
   const lh=Math.max(13,big*0.45);
-  const rows=[['GIRO',lap+'/'+LAPS],['POS',pos+'°'],['TEMPO',fmt(state.raceT)]];
+  const rows=[['GIRO',lap+'/'+LAPS],['POS',Lang.en?pos+'/2':pos+'°'],['TEMPO',fmt(state.raceT)]];
   if(W>520){rows.push(['MIGLIORE',fmt(best[TRACKS[trackIdx].id])]);}
-  rows.forEach((r,i)=>{const y=top+18+lh*(i+0.8);ctx.fillStyle='#9da2ae';ctx.font=`400 ${Math.max(9,big*0.26)}px Silkscreen, monospace`;ctx.fillText(r[0],colX,y);
+  rows.forEach((r,i)=>{const y=top+18+lh*(i+0.8);ctx.fillStyle='#9da2ae';ctx.font=`400 ${Math.max(9,big*0.26)}px Silkscreen, monospace`;ctx.fillText(Lang.t(r[0]),colX,y);
     ctx.fillStyle=r[0]==='POS'&&pos===1?'#ffb21a':'#f1ecdc';ctx.font=`600 ${Math.max(11,big*0.36)}px "IBM Plex Mono", monospace`;ctx.fillText(r[1],colX+Math.max(78,big*1.7),y);});
   // bars
   const wr=wheelR();const bx=Math.max(colX+Math.max(78,big*1.7)+big*2.4,W*0.55,wr?W/2+wr+24:0),bw=W-bx-pad,bh=Math.max(10,dashH*0.13);
@@ -1023,7 +1182,7 @@ function drawMsgs(){
   for(const m of state.msgs){const s=Math.min(W*0.07,42);ctx.font=`700 ${s}px Silkscreen, monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.globalAlpha=Math.min(1,m.t*3);ctx.fillStyle='#000';ctx.fillText(m.text,W/2+3,top*0.32+3);ctx.fillStyle=m.col;ctx.fillText(m.text,W/2,top*0.32);ctx.globalAlpha=1;ctx.textAlign='left';}
   // opponent arrow indicator when behind player
-  if((state.mode==='race')&&ai.dist<player.dist&&player.dist-ai.dist<40){ctx.fillStyle='#e8452c';ctx.font=`400 12px Silkscreen, monospace`;ctx.textAlign='center';ctx.fillText('AVVERSARIO DIETRO',W/2,top-10);ctx.textAlign='left';}
+  if((state.mode==='race')&&ai.dist<player.dist&&player.dist-ai.dist<40){ctx.fillStyle='#e8452c';ctx.font=`400 12px Silkscreen, monospace`;ctx.textAlign='center';ctx.fillText(Lang.t('AVVERSARIO DIETRO'),W/2,top-10);ctx.textAlign='left';}
 }
 
 // ---------- Main loop ----------

@@ -21,7 +21,7 @@ Un solo file HTML, nessuna dipendenza: puoi anche scaricare `index.html` e aprir
 | P | pausa |
 | M | audio on/off |
 
-Su telefono compaiono i pulsanti a schermo.
+Su telefono compaiono i pulsanti a schermo. Il gioco è in italiano e in inglese: la lingua segue quella del browser e si cambia dal menu (ITA / ENG).
 
 ### Garage
 
@@ -62,7 +62,7 @@ A single HTML file with no dependencies: you can also download `index.html` and 
 | P | pause |
 | M | sound on/off |
 
-On phones, on-screen buttons appear.
+On phones, on-screen buttons appear. The game is in Italian and English: it follows your browser language and you can switch from the menu (ITA / ENG).
 
 ### Garage
 
@@ -74,8 +74,16 @@ Inspired by the original: each wheel has its own suspension (spring, damper and 
 
 ### Tracks
 
-The in-game interface is currently in Italian; track names are translated here.
+- **Hump Back** (*Dorso di Mulo*): a series of bumps and a huge crest just after the start.
+- **The Broken Bridge** (*Il Ponte Rotto*): two ramps over a gap, you need at least 30 m/s to make it across.
+- **Roller Coaster** (*Montagne Russe*): steep climbs and drops, a ski jump and a washboard final section.
 
-- **Dorso di Mulo** (*Hump Back*): a series of bumps and a huge crest just after the start.
-- **Il Ponte Rotto** (*The Broken Bridge*): two ramps over a gap, you need at least 30 m/s to make it across.
-- **Montagne Russe** (*Roller Coaster*): steep climbs and drops, a ski jump and a washboard final section.
+---
+
+## Licenza · License
+
+© 2026 guitarman344 · progetto [AlexTech.ai](https://alextech.ai)
+
+🇮🇹 Codice distribuito con licenza [GNU AGPL 3.0](LICENSE): puoi usarlo, studiarlo e modificarlo; se distribuisci o metti online una tua versione devi renderne disponibile il codice con la stessa licenza. Nessuna garanzia.
+
+🇬🇧 Code released under the [GNU AGPL 3.0](LICENSE): you may use, study and modify it; if you distribute or host your own version, you must make its source available under the same license. No warranty.
