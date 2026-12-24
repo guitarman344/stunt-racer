@@ -56,6 +56,7 @@ Tutte disegnate per questo gioco.
 - **Notte Polare** (montagna innevata di notte): saliscendi, uno stacco nel buio e ondulazioni fitte.
 - **La Frana** (altipiani di roccia): una lunga salita, un gran volo e una esse stretta.
 - **Il Faro** (sul mare): onde lunghe e un molo spezzato da saltare.
+- **La Gola del Vento** (dentro la montagna): pareti di roccia ai lati e due tunnel; dal primo si esce dritti su un grande volo.
 
 ---
 
@@ -117,6 +118,7 @@ All designed for this game.
 - **Polar Night** (*Notte Polare*, snowy mountain at night): climbs and drops, a take-off into the dark and tight twists.
 - **The Landslide** (*La Frana*, rock plateaus): a long climb, a huge flight and a tight S-bend.
 - **The Lighthouse** (*Il Faro*, over the sea): long swells and a snapped pier to jump.
+- **Windy Gorge** (*La Gola del Vento*, inside the mountain): rock walls on both sides and two tunnels; the first one leads straight onto a huge flight.
 
 ---
 
