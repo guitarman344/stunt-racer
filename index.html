@@ -1577,12 +1577,13 @@ function ensureAudio(){
   o1.type='sawtooth';o2.type='square';lp.type='lowpass';lp.frequency.value=600;lp.Q.value=4;g.gain.value=0;
   o1.connect(lp);o2.connect(lp);lp.connect(g);g.connect(master);o1.start();o2.start();
   // gomme: rumore filtrato passa-banda (stridio/strisciata)
-  const tn=noiseSrc(),tb=AC.createBiquadFilter(),tg=AC.createGain();tb.type='bandpass';tb.frequency.value=1100;tb.Q.value=6;tg.gain.value=0;tn.connect(tb);tb.connect(tg);tg.connect(master);
+  const tb=AC.createBiquadFilter(),tg=AC.createGain(),t1=AC.createOscillator(),t2=AC.createOscillator(),vb=AC.createOscillator(),vg=AC.createGain();tb.type='bandpass';tb.frequency.value=1100;tb.Q.value=2.5;tg.gain.value=0;
+  t1.type='triangle';t2.type='sawtooth';t1.frequency.value=780;t2.frequency.value=815;vb.frequency.value=23;vg.gain.value=26;vb.connect(vg);vg.connect(t1.frequency);vg.connect(t2.frequency);t1.connect(tb);t2.connect(tb);tb.connect(tg);tg.connect(master);t1.start();t2.start();vb.start();
   // rotolamento: rombo basso proporzionale alla velocità
-  const rn=noiseSrc(),rb=AC.createBiquadFilter(),rg=AC.createGain();rb.type='lowpass';rb.frequency.value=180;rg.gain.value=0;rn.connect(rb);rb.connect(rg);rg.connect(master);
+  const rn=noiseSrc(),rb=AC.createBiquadFilter(),rb2=AC.createBiquadFilter(),rg=AC.createGain();rb.type=rb2.type='lowpass';rb.frequency.value=90;rb2.frequency.value=140;rb.Q.value=rb2.Q.value=.5;rg.gain.value=0;rn.connect(rb);rb.connect(rb2);rb2.connect(rg);rg.connect(master);
   // vento
-  const wn=noiseSrc(),wb=AC.createBiquadFilter(),wg=AC.createGain();wb.type='bandpass';wb.frequency.value=500;wb.Q.value=0.6;wg.gain.value=0;wn.connect(wb);wb.connect(wg);wg.connect(master);
-  eng={o1,o2,lp,g,tb,tg,rb,rg,wb,wg};
+  const wn=noiseSrc(),wb=AC.createBiquadFilter(),wb2=AC.createBiquadFilter(),wg=AC.createGain();wb.type='bandpass';wb.frequency.value=260;wb.Q.value=1.4;wb2.type='lowpass';wb2.frequency.value=520;wg.gain.value=0;wn.connect(wb);wb.connect(wb2);wb2.connect(wg);wg.connect(master);
+  eng={o1,o2,lp,g,t1,t2,tb,tg,rb,rg,wb,wg};
 }
 // prova guidata: tre bip forti, poi si chiede se si sono sentiti
 function beeps(){if(!AC)return;for(let k=0;k<3;k++){const t=AC.currentTime+.15+k*.4,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=[660,880,1175][k];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.setValueAtTime(.35,t+.22);g.gain.linearRampToValueAtTime(0,t+.26);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3);}}
@@ -1616,9 +1617,10 @@ function engineSound(c,on,boost,gas){if(!eng)return;const t=AC.currentTime;glide
   const live=!muted&&on,cv_=caveSound(c,on),flut=cv_*Math.pow(Math.max(0,Math.cos(((c.dist||0)%16)/16*6.2832)),6)*Math.min(1,v/35); // colpo d'aria a ogni lampada
   glide(eng.g.gain,live?(gas?0.055:0.035)*(1+cv_*.35):0,0.08);
   const sq=c.air?0:Math.min(1,Math.max(0,c.slip-0.06)*2.6+Math.max(0,(c.scrub||0)-2)*0.06);
-  glide(eng.tg.gain,live?sq*(isTouch?.07:.16):0,0.05);glide(eng.tb.frequency,800+sq*700+v*4,0.05);
-  glide(eng.rg.gain,live&&!c.air?(Math.min(0.22,v*0.004)+(c.curb||0)*0.35)*(isTouch?.3:1):0,0.05);glide(eng.rb.frequency,120+v*3+(c.curb||0)*v*6,0.05);
-  glide(eng.wg.gain,live?Math.min(0.07,v*v*0.000018)*(isTouch?.35:1)*(1-cv_*.5)+flut*(isTouch?.05:.07):0,0.03);glide(eng.wb.frequency,(300+v*12)*(1-cv_*.35),0.1);
+  glide(eng.tg.gain,live?Math.max(0,sq-.10)*(isTouch?.05:.045):0,0.06);glide(eng.t1.frequency,700+sq*220+v*3,0.08);glide(eng.t2.frequency,728+sq*240+v*3,0.08);glide(eng.tb.frequency,900+sq*400,0.08);
+  glide(eng.rg.gain,live&&!c.air?Math.min(.10,v*.0018)*(isTouch?.5:1)+(c.curb||0)*.16:0,0.06);glide(eng.rb.frequency,60+v*.7+(c.curb||0)*60,0.08);
+  // vento: solo oltre i 130 km/h, più presente in volo
+  glide(eng.wg.gain,live?Math.min(.05,Math.pow(Math.max(0,v-36),1.5)*.0006)*(c.air?1.6:.7)*(isTouch?.5:1)+flut*.035:0,0.08);glide(eng.wb.frequency,200+v*3,0.1);
 }
 function thump(a){if(!AC||muted)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime((95+a*40)*(isTouch?2.4:1),t);o.frequency.exponentialRampToValueAtTime(isTouch?90:32,t+0.22);
   g.gain.setValueAtTime(0.4*a,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.3);o.onended=()=>{o.disconnect();g.disconnect();};}
@@ -1948,7 +1950,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-window.__SR={get actx(){return {AC,outNode,cave};},get audio(){return AC&&{st:AC.state,g:eng.g.gain.value,m:master.gain.value,el:keepEl&&!keepEl.paused};},frameGL,cs,resize,setView(v){camMode=v;viewLabel();},get GLR(){return GLR},setGarage(g){Object.assign(garage,g);},get player(){return player},get ai(){return ai},state,update,startRace,loadTrack,aiControl,samp,get TR(){return TR}};
+window.__SR={get actx(){return {AC,outNode,cave,eng};},get audio(){return AC&&{st:AC.state,g:eng.g.gain.value,m:master.gain.value,el:keepEl&&!keepEl.paused};},frameGL,cs,resize,setView(v){camMode=v;viewLabel();},get GLR(){return GLR},setGarage(g){Object.assign(garage,g);},get player(){return player},get ai(){return ai},state,update,startRace,loadTrack,aiControl,samp,get TR(){return TR}};
 GLR=initGL();if(!GLR)document.getElementById('gl').hidden=true;
 loadTrack(0);setupCars(true);resize();drawTrackButtons();renderGarageUI();requestAnimationFrame(frame);
 })();
