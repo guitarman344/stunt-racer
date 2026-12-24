@@ -224,7 +224,7 @@ window.LANG_EN = {
   "Vigna Alta": "High Vineyard",
   "Gobbe in serie e un dosso enorme poco dopo la partenza.": "A series of bumps and a huge crest just after the start.",
   "Il Ponte Rotto": "The Broken Bridge",
-  "Il volo più lungo del gioco, 120 metri sopra il canyon. Stacca sui 155 km/h: più piano cadi, più forte ti schianti.": "The longest flight in the game, 120 metres over the canyon. Take off at about 155 km/h: slower and you drop, faster and you crash down.",
+  "Un buco di 130 metri, il più lungo del gioco. Si salta solo a tutto gas: sotto i 150 km/h cadi, col turbo ti schianti sul piatto.": "A 130-metre gap, the longest in the game. Flat out or nothing: below 150 km/h you drop, on turbo you slam onto the flat.",
   "Notte Polare": "Polar Night",
   "La Frana": "The Landslide",
   "Una lunga salita di roccia e un gran volo. Poi una esse stretta e un altro tuffo.": "A long climb up the rock and a huge flight. Then a tight S-bend and another plunge.",
@@ -360,9 +360,9 @@ const TRACKS=[
  {id:'dorso',name:'Vigna Alta',desc:'Gobbe in serie e un dosso enorme poco dopo la partenza.',base:15,width:9,ai:50,
   pts:[[0,0],[120,0],[240,0],[360,0],[480,0],[590,60],[600,180],[600,300],[600,420],[520,510],[400,520],[280,520],[160,520],[40,520],[-80,470],[-110,360],[-110,240],[-110,120],[-80,30]],
   feats:[{t:'waves',u:.06,n:2,len:42,amp:4},{t:'hump',u:.40,len:74,amp:8},{t:'twist',u:.64,n:4,len:34,amp:.17},{t:'dip',u:.86,len:60,amp:-4}]},
- {id:'ponte',name:'Il Ponte Rotto',desc:'Il volo più lungo del gioco, 120 metri sopra il canyon. Stacca sui 155 km/h: più piano cadi, più forte ti schianti.',base:16,width:9,ai:50,start:6,
+ {id:'ponte',name:'Il Ponte Rotto',desc:'Un buco di 130 metri, il più lungo del gioco. Si salta solo a tutto gas: sotto i 150 km/h cadi, col turbo ti schianti sul piatto.',base:16,width:9,ai:50,start:6,
   pts:[[0,0],[150,0],[300,0],[450,0],[600,0],[750,0],[900,0],[1010,60],[1040,180],[1040,320],[1040,460],[1000,570],[890,620],[750,620],[600,620],[450,620],[300,620],[150,620],[20,600],[-90,520],[-120,400],[-120,270],[-120,140],[-90,40]],
-  feats:[{t:'volo',u:.72,up:180,amp:25,ks:.26,vd:43,xt:140,land:58},{t:'twist',u:.45,n:3,len:36,amp:.16},{t:'volo',u:.25,up:130,amp:17,ks:.22,vd:42,xt:112,land:52}]},
+  feats:[{t:'volo',u:.72,up:215,amp:31,ks:.29,vd:46,xt:180,land:50,run:330},{t:'twist',u:.45,n:3,len:36,amp:.16},{t:'volo',u:.25,up:140,amp:18,ks:.22,vd:43.5,xt:126,land:44,run:330}]},
  {id:'russe',name:'Notte Polare',desc:'Saliscendi ghiacciati, uno stacco nel buio e un tratto di gobbe fitte.',base:16,width:8.5,ai:49,
   pts:[[0,0],[150,0],[300,0],[450,0],[600,0],[720,50],[760,170],[760,320],[760,470],[740,600],[640,690],[500,700],[350,700],[200,700],[90,650],[60,540],[0,450],[-110,420],[-170,330],[-170,200],[-150,80],[-80,15]],
   feats:[{t:'waves',u:.04,n:3,len:50,amp:6},{t:'hump',u:.28,len:90,amp:11},{t:'kick',u:.50,len:55,amp:4.5},{t:'twist',u:.70,n:5,len:34,amp:.14},{t:'dip',u:.90,len:70,amp:-4}]},
@@ -468,7 +468,7 @@ function buildTrack(def){
   for(const f of def.feats){if(Math.abs(f.amp)<2||f.t==='dip'||f.t==='mesa'||f.t==='volo')continue;const [a,b]=featRange(f,L);let ms=0;
     for(let k=0;k<N;k++){const s=k*ds;if(s>=a&&s<=b)ms=Math.max(ms,(H[(k+1)%N]-H[k])/ds);}
     const vl=Math.max(18,(f.t==='waves'?(f.len<30?5.5:6.5):9)/Math.max(ms,0.01));for(let k=0;k<N;k++){const s=k*ds;if(s>=a-10&&s<=a+(b-a)*0.6)SV[k]=Math.min(SV[k],vl);}}
-  for(const f of def.feats)if(f.t==='volo'){const a=f.u*L,lip=a+f.up;for(let k=0;k<N;k++){const s=k*ds;if(s>a-160&&s<=lip-25)SV[k]=Math.max(SV[k],f.vd*1.12);if(s>lip-25&&s<lip+f.xt)SV[k]=f.vd*1.02;if(s>a-190&&s<lip+f.xt)GA[k]=1;}}
+  for(const f of def.feats)if(f.t==='volo'){const a=f.u*L,lip=a+f.up;for(let k=0;k<N;k++){const s=k*ds;if(s>a-160&&s<=lip-25)SV[k]=Math.max(SV[k],f.vd*1.12);if(s>lip-25&&s<lip+f.xt)SV[k]=f.vd*1.05;if(s>a-(f.run||190)&&s<lip+f.xt)GA[k]=1;}}
   for(const f of def.feats)if(f.t==='gap'){const [a,b]=featRange(f,L);
     for(let k=0;k<N;k++){const s=k*ds;if(s>a-140&&s<b){SV[k]=Math.max(SV[k],42);}if(s>a-170&&s<a+f.up+f.gap)GA[k]=1;}}
   return {def,N,ds,L,X,Z,TH,K:K2,H,GP,SV,GA,BK,ZN,zones,HW:def.width/2};
@@ -1545,6 +1545,7 @@ function gearInfo(c){const top=(c.ph||PH_BASE).VMAX,v=c.v||0;let g=0;while(g<3&&
 let AC=null,eng=null,muted=false,NOISE=null,master=null;
 // Telefoni: l'audio va sbloccato con un tocco e può essere sospeso dal sistema, quindi si riprova a ogni tocco.
 // Su iPhone la sessione "playback" fa sentire il gioco anche con l'interruttore del silenzioso inserito.
+let cave=null;
 let keepEl=null,outNode=null,outMode=0,streamDest=null;try{outMode=localStorage.getItem('stuntracer.out')==='1'?1:0;}catch(e){}
 // Due uscite: 0 diretta, 1 attraverso un lettore audio della pagina (alcune app fanno sentire solo questo)
 function routeAudio(){if(!AC||!outNode)return;try{outNode.disconnect();}catch(e){}
@@ -1562,7 +1563,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(keepEl)
 function ensureAudio(){
   if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
   master=AC.createGain();master.gain.value=isTouch?2.6:1;
-  const lim=AC.createDynamicsCompressor();lim.threshold.value=-16;lim.knee.value=8;lim.ratio.value=14;lim.attack.value=.002;lim.release.value=.18;const post=AC.createGain();post.gain.value=.7;master.connect(lim);lim.connect(post);outNode=post;routeAudio();
+  const lim=AC.createDynamicsCompressor();lim.threshold.value=-16;lim.knee.value=8;lim.ratio.value=14;lim.attack.value=.002;lim.release.value=.18;const post=AC.createGain();post.gain.value=.7;master.connect(lim);lim.connect(post);
+  // galleria: eco fitta delle pareti (primi rimbalzi) e coda lunga e cupa
+  {const sr=AC.sampleRate,n=Math.floor(sr*1.7),ir=AC.createBuffer(1,n,sr),d=ir.getChannelData(0);let lp1=0;
+   for(let i=0;i<n;i++){const t=i/sr,k=.10+.34*Math.exp(-t*3.2);lp1+=((Math.random()*2-1)-lp1)*k;d[i]=lp1*Math.exp(-t*3.1)*Math.min(1,t*70);}
+   for(const [ms,a] of [[19,.9],[31,.75],[47,.62],[68,.5],[97,.4],[139,.3]]){const o=Math.floor(sr*ms/1000);for(let i=0;i<60;i++)d[o+i]+=a*Math.cos(i/60*1.57)*(i%2?-.35:1)*.6;}
+   const send=AC.createGain(),conv=AC.createConvolver(),body=AC.createBiquadFilter(),wet=AC.createGain();conv.buffer=ir;send.gain.value=0;body.type='peaking';body.frequency.value=isTouch?420:210;body.Q.value=1.1;body.gain.value=7;wet.gain.value=2.2;
+   send.connect(conv);conv.connect(body);body.connect(wet);wet.connect(lim);cave={send,wet,on:false,k:0,off:0,was:false};}outNode=post;routeAudio();
   const len=AC.sampleRate*2;NOISE=AC.createBuffer(1,len,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
   const noiseSrc=()=>{const n=AC.createBufferSource();n.buffer=NOISE;n.loop=true;n.start();return n;};
   // motore: due oscillatori + filtro che si apre col gas
@@ -1594,17 +1601,24 @@ document.getElementById('ayes').addEventListener('click',()=>audioAnswer(true));
 // riempie la coda dell'audio e su alcuni telefoni, dopo un po', lo fa gracchiare.
 let glideDt=1/60,glideLast=0;
 function glide(p,v,tc){const x=p.value,n=x+(v-x)*(1-Math.exp(-glideDt/tc));if(Math.abs(n-x)>Math.abs(x)*.0005+1e-5)p.value=n;}
+// Quanto siamo in galleria: il suono si chiude di colpo all'ingresso e si riapre all'uscita
+function caveSound(c,on){if(!cave)return 0;const inT=on&&state.mode!=='menu'&&!!TR.ZN&&TR.ZN[samp(c.dist,{}).i]===2;
+  if(inT&&!cave.was)burst(.35,'lowpass',420,.8,.22,120);if(!inT&&cave.was&&on)burst(.4,'bandpass',900,.7,.12,2200);cave.was=inT;
+  cave.k+=((inT?1:0)-cave.k)*(1-Math.exp(-glideDt/(inT?.10:.16)));
+  // il riverbero lavora solo quando serve: fuori dai tunnel non pesa sul telefono
+  if(inT&&!cave.on){master.connect(cave.send);cave.on=true;}if(inT)cave.off=AC.currentTime+3;else if(cave.on&&AC.currentTime>cave.off){master.disconnect(cave.send);cave.on=false;}
+  glide(cave.send.gain,muted?0:cave.k*.9,.04);return cave.k;}
 function engineSound(c,on,boost,gas){if(!eng)return;const t=AC.currentTime;glideDt=clamp(t-glideLast,0,.1);glideLast=t;const v=c.v||0;
   const rpm=gearInfo(c).rpm;
   const f=(40+rpm*112+(boost?14:0))*(isTouch?2:1);
   glide(eng.o1.frequency,f,0.04);glide(eng.o2.frequency,f*0.5,0.04);
   glide(eng.lp.frequency,((gas?700:320)+rpm*900)*(isTouch?2:1),0.06);
-  const live=!muted&&on;
-  glide(eng.g.gain,live?(gas?0.055:0.035):0,0.08);
+  const live=!muted&&on,cv_=caveSound(c,on),flut=cv_*Math.pow(Math.max(0,Math.cos(((c.dist||0)%16)/16*6.2832)),6)*Math.min(1,v/35); // colpo d'aria a ogni lampada
+  glide(eng.g.gain,live?(gas?0.055:0.035)*(1+cv_*.35):0,0.08);
   const sq=c.air?0:Math.min(1,Math.max(0,c.slip-0.06)*2.6+Math.max(0,(c.scrub||0)-2)*0.06);
   glide(eng.tg.gain,live?sq*(isTouch?.07:.16):0,0.05);glide(eng.tb.frequency,800+sq*700+v*4,0.05);
   glide(eng.rg.gain,live&&!c.air?(Math.min(0.22,v*0.004)+(c.curb||0)*0.35)*(isTouch?.3:1):0,0.05);glide(eng.rb.frequency,120+v*3+(c.curb||0)*v*6,0.05);
-  glide(eng.wg.gain,live?Math.min(0.07,v*v*0.000018)*(isTouch?.35:1):0,0.1);glide(eng.wb.frequency,300+v*12,0.1);
+  glide(eng.wg.gain,live?Math.min(0.07,v*v*0.000018)*(isTouch?.35:1)*(1-cv_*.5)+flut*(isTouch?.05:.07):0,0.03);glide(eng.wb.frequency,(300+v*12)*(1-cv_*.35),0.1);
 }
 function thump(a){if(!AC||muted)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime((95+a*40)*(isTouch?2.4:1),t);o.frequency.exponentialRampToValueAtTime(isTouch?90:32,t+0.22);
   g.gain.setValueAtTime(0.4*a,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.3);o.onended=()=>{o.disconnect();g.disconnect();};}
@@ -1631,7 +1645,7 @@ function msg(text,dur,col){state.msgs=[{text:Lang.t(text),dur,t:dur,col:col||'#f
 let assist=true;try{assist=localStorage.getItem('stuntracer.assist')!=='0';}catch(e){}
 {const el=document.getElementById('assist');el.checked=assist;el.addEventListener('change',()=>{assist=el.checked;try{localStorage.setItem('stuntracer.assist',assist?'1':'0');}catch(e){}});}
 let best={};try{best=JSON.parse(localStorage.getItem('stuntracer.best2')||'{}')||{};}catch(e){best={};}
-if(best.v!==3){delete best.ponte;best.v=3;} // il Ponte Rotto è stato allungato: il vecchio record non vale più
+if(best.v!==4){delete best.ponte;best.v=4;} // il Ponte Rotto è stato allungato: il vecchio record non vale più
 function saveBest(){try{localStorage.setItem('stuntracer.best2',JSON.stringify(best));}catch(e){}}
 const fmt=t=>{if(t==null||!isFinite(t))return '--:--.--';const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2);};
 
@@ -1934,7 +1948,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-window.__SR={get actx(){return {AC,outNode};},get audio(){return AC&&{st:AC.state,g:eng.g.gain.value,m:master.gain.value,el:keepEl&&!keepEl.paused};},frameGL,cs,resize,setView(v){camMode=v;viewLabel();},get GLR(){return GLR},setGarage(g){Object.assign(garage,g);},get player(){return player},get ai(){return ai},state,update,startRace,loadTrack,aiControl,samp,get TR(){return TR}};
+window.__SR={get actx(){return {AC,outNode,cave};},get audio(){return AC&&{st:AC.state,g:eng.g.gain.value,m:master.gain.value,el:keepEl&&!keepEl.paused};},frameGL,cs,resize,setView(v){camMode=v;viewLabel();},get GLR(){return GLR},setGarage(g){Object.assign(garage,g);},get player(){return player},get ai(){return ai},state,update,startRace,loadTrack,aiControl,samp,get TR(){return TR}};
 GLR=initGL();if(!GLR)document.getElementById('gl').hidden=true;
 loadTrack(0);setupCars(true);resize();drawTrackButtons();renderGarageUI();requestAnimationFrame(frame);
 })();
