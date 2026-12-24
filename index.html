@@ -780,7 +780,7 @@ function stepCar1(c,dt,ctl,isAI){const PH=c.ph||PH_BASE;
   // ---- stress del telaio: scricchiolii ----
   c.stress=Math.abs(c.latG)*0.8+Math.max(0,(c.nf+c.nr)-1.25)*1.2+Math.abs(c.roll+Math.atan(t.b))*2;
   if(!isAI&&!c.air&&c.stress>2.4)c.damage=Math.min(100,c.damage+(c.stress-2.4)*0.6*PH.DMG*dt);
-  if(!isAI){c.creakCD-=dt;if(c.stress>0.75&&c.creakCD<=0&&!c.air){creak(Math.min(1,(c.stress-0.6)*1.2));c.creakCD=0.12+Math.random()*0.35/(c.stress);}}
+  if(!isAI){c.creakCD-=dt;if(c.stress>0.75&&c.creakCD<=0&&!c.air){creak(Math.min(1,(c.stress-0.6)*1.2));c.creakCD=(0.12+Math.random()*0.35/(c.stress))*(isTouch?3:1);}}
   if(!isAI&&wasAir&&!c.air){/* atterraggio: rumore già dato da thump/bottomOut */}
   // ---- caduta ----
   const t2=samp(c.dist,{});
@@ -1510,8 +1510,8 @@ for(const ev of ['touchend','pointerup','click','keydown'])addEventListener(ev,u
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(keepEl)keepEl.pause();if(AC)AC.suspend().catch(()=>{});if(state.mode==='race'||state.mode==='count')setPause(true);}else if(AC)AC.resume().catch(()=>{});});
 function ensureAudio(){
   if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
-  master=AC.createGain();master.gain.value=isTouch?4:1;
-  const lim=AC.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=8;master.connect(lim);outNode=lim;routeAudio();
+  master=AC.createGain();master.gain.value=isTouch?2.6:1;
+  const lim=AC.createDynamicsCompressor();lim.threshold.value=-16;lim.knee.value=8;lim.ratio.value=14;lim.attack.value=.002;lim.release.value=.18;const post=AC.createGain();post.gain.value=.7;master.connect(lim);lim.connect(post);outNode=post;routeAudio();
   const len=AC.sampleRate*2;NOISE=AC.createBuffer(1,len,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
   const noiseSrc=()=>{const n=AC.createBufferSource();n.buffer=NOISE;n.loop=true;n.start();return n;};
   // motore: due oscillatori + filtro che si apre col gas
@@ -1539,24 +1539,29 @@ function audioAnswer(ok){const q=document.getElementById('aq');
 document.getElementById('abtn').addEventListener('click',()=>{testStep=0;audioTest();});
 document.getElementById('ayes').addEventListener('click',()=>audioAnswer(true));document.getElementById('ano').addEventListener('click',()=>audioAnswer(false));
 
-function engineSound(c,on,boost,gas){if(!eng)return;const t=AC.currentTime,v=c.v||0;
+// Avvicina un parametro al valore voluto scrivendolo direttamente: accodare un evento a ogni fotogramma
+// riempie la coda dell'audio e su alcuni telefoni, dopo un po', lo fa gracchiare.
+let glideDt=1/60,glideLast=0;
+function glide(p,v,tc){const x=p.value,n=x+(v-x)*(1-Math.exp(-glideDt/tc));if(Math.abs(n-x)>Math.abs(x)*.0005+1e-5)p.value=n;}
+function engineSound(c,on,boost,gas){if(!eng)return;const t=AC.currentTime;glideDt=clamp(t-glideLast,0,.1);glideLast=t;const v=c.v||0;
   const rpm=gearInfo(c).rpm;
   const f=(40+rpm*112+(boost?14:0))*(isTouch?2:1);
-  eng.o1.frequency.setTargetAtTime(f,t,0.04);eng.o2.frequency.setTargetAtTime(f*0.5,t,0.04);
-  eng.lp.frequency.setTargetAtTime(((gas?700:320)+rpm*900)*(isTouch?2:1),t,0.06);
+  glide(eng.o1.frequency,f,0.04);glide(eng.o2.frequency,f*0.5,0.04);
+  glide(eng.lp.frequency,((gas?700:320)+rpm*900)*(isTouch?2:1),0.06);
   const live=!muted&&on;
-  eng.g.gain.setTargetAtTime(live?(gas?0.055:0.035):0,t,0.08);
+  glide(eng.g.gain,live?(gas?0.055:0.035):0,0.08);
   const sq=c.air?0:Math.min(1,Math.max(0,c.slip-0.06)*2.6+Math.max(0,(c.scrub||0)-2)*0.06);
-  eng.tg.gain.setTargetAtTime(live?sq*0.16:0,t,0.05);eng.tb.frequency.setTargetAtTime(800+sq*700+v*4,t,0.05);
-  eng.rg.gain.setTargetAtTime(live&&!c.air?Math.min(0.22,v*0.004)+(c.curb||0)*0.35:0,t,0.05);eng.rb.frequency.setTargetAtTime(120+v*3+(c.curb||0)*v*6,t,0.05);
-  eng.wg.gain.setTargetAtTime(live?Math.min(0.07,v*v*0.000018):0,t,0.1);eng.wb.frequency.setTargetAtTime(300+v*12,t,0.1);
+  glide(eng.tg.gain,live?sq*(isTouch?.07:.16):0,0.05);glide(eng.tb.frequency,800+sq*700+v*4,0.05);
+  glide(eng.rg.gain,live&&!c.air?(Math.min(0.22,v*0.004)+(c.curb||0)*0.35)*(isTouch?.3:1):0,0.05);glide(eng.rb.frequency,120+v*3+(c.curb||0)*v*6,0.05);
+  glide(eng.wg.gain,live?Math.min(0.07,v*v*0.000018)*(isTouch?.35:1):0,0.1);glide(eng.wb.frequency,300+v*12,0.1);
 }
 function thump(a){if(!AC||muted)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime((95+a*40)*(isTouch?2.4:1),t);o.frequency.exponentialRampToValueAtTime(isTouch?90:32,t+0.22);
-  g.gain.setValueAtTime(0.4*a,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.3);}
-function burst(dur,type,freq,q,gain,sweep){const t=AC.currentTime,n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  g.gain.setValueAtTime(0.4*a,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.28);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.3);o.onended=()=>{o.disconnect();g.disconnect();};}
+let nBurst=0;
+function burst(dur,type,freq,q,gain,sweep){if(nBurst>=5)return;nBurst++;window.__bursts=(window.__bursts||0)+1;const t=AC.currentTime,n=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
   n.buffer=NOISE;f.type=type;f.frequency.setValueAtTime(freq,t);if(sweep)f.frequency.exponentialRampToValueAtTime(sweep,t+dur);f.Q.value=q;
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+Math.min(0.03,dur*0.3));g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  n.connect(f);f.connect(g);g.connect(master);n.start(t,Math.random()*1.5);n.stop(t+dur+0.02);}
+  n.connect(f);f.connect(g);g.connect(master);n.start(t,Math.random()*1.5);n.stop(t+dur+0.02);n.onended=()=>{nBurst--;n.disconnect();f.disconnect();g.disconnect();};}
 // scricchiolio metallico del telaio: rumore in un filtro molto risonante con frequenza che scivola
 function creak(a){if(!AC||muted)return;const f=170+Math.random()*320;burst(0.07+Math.random()*0.16,'bandpass',f,28+Math.random()*20,0.05+a*0.22,f*(0.8+Math.random()*0.5));}
 // sgancio dalla gru: tintinnio metallico delle catene
@@ -1878,7 +1883,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
-window.__SR={get audio(){return AC&&{st:AC.state,g:eng.g.gain.value,m:master.gain.value,el:keepEl&&!keepEl.paused};},frameGL,cs,resize,setView(v){camMode=v;viewLabel();},get GLR(){return GLR},setGarage(g){Object.assign(garage,g);},get player(){return player},get ai(){return ai},state,update,startRace,loadTrack,aiControl,samp,get TR(){return TR}};
+window.__SR={get actx(){return {AC,outNode};},get audio(){return AC&&{st:AC.state,g:eng.g.gain.value,m:master.gain.value,el:keepEl&&!keepEl.paused};},frameGL,cs,resize,setView(v){camMode=v;viewLabel();},get GLR(){return GLR},setGarage(g){Object.assign(garage,g);},get player(){return player},get ai(){return ai},state,update,startRace,loadTrack,aiControl,samp,get TR(){return TR}};
 GLR=initGL();if(!GLR)document.getElementById('gl').hidden=true;
 loadTrack(0);setupCars(true);resize();drawTrackButtons();renderGarageUI();requestAnimationFrame(frame);
 })();
