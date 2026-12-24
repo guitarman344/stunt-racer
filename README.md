@@ -36,6 +36,7 @@ Segue il comportamento di *Stunt Car Racer* per come è documentato, con codice 
 - **Una sola riserva di presa**, proporzionale al peso sulle gomme: finché basta l'auto va dove punta, oltre scivola. In curva le gomme frenano l'auto.
 - **In volo non si corregge**: niente sterzo, gas o freno. Conta come stacchi.
 - **Curve sopraelevate**, che aiutano a girare.
+- **Grandi voli**: ogni rampa d'arrivo segue la traiettoria del salto. Alla velocità giusta atterri morbido in discesa, piano cadi nel vuoto, troppo forte finisci sul piatto e il telaio soffre.
 - **Danni** dalle botte in atterraggio e dalle curve prese troppo al limite.
 - **Acceleratore inserito**: basta un tocco. Il freno, da fermo, fa da retromarcia.
 - **Gru**: cala l'auto alla partenza e dopo una caduta; in quel caso ti sganci con il turbo.
@@ -50,11 +51,11 @@ Motore 3D scritto in WebGL2 senza librerie: ombre, cielo e nuvole, nebbia, bagli
 
 Tutte disegnate per questo gioco.
 
-- **Vigna Alta** (colline al pomeriggio): gobbe in serie e un dosso enorme poco dopo la partenza.
-- **Il Ponte Rotto** (canyon al tramonto): due rampe sul vuoto, servono almeno 30 m/s per passare.
-- **Notte Polare** (montagna innevata di notte): saliscendi, uno stacco nel buio e gobbe fitte.
-- **La Frana** (altipiani di roccia): due salite, due tuffi e una esse stretta.
-- **Il Faro** (sul mare): onde lunghe e un molo spezzato.
+- **Vigna Alta** (colline al pomeriggio): gobbe in serie, un dosso enorme e una strada che si torce a destra e a sinistra.
+- **Il Ponte Rotto** (canyon al tramonto): due voli sul vuoto, si stacca sui 150 km/h.
+- **Notte Polare** (montagna innevata di notte): saliscendi, uno stacco nel buio e ondulazioni fitte.
+- **La Frana** (altipiani di roccia): una lunga salita, il volo più grande del gioco e una esse stretta.
+- **Il Faro** (sul mare): onde lunghe e un molo spezzato da saltare.
 
 ---
 
@@ -96,6 +97,7 @@ It follows the documented behaviour of *Stunt Car Racer*, with code written from
 - **A single grip budget**, proportional to the weight on the tyres: while it lasts the car goes where it points, beyond it the car slides. Tyres slow the car in corners.
 - **No corrections in the air**: no steering, throttle or brake. How you take off is what counts.
 - **Banked corners** that help the car turn.
+- **Big flights**: each landing ramp follows the path of the jump. At the right speed you land softly on the downslope, too slow and you drop into the gap, too fast and you hit the flat and the chassis suffers.
 - **Damage** from hard landings and from corners taken too close to the limit.
 - **Latched throttle**: one tap is enough. When stopped, the brake works as reverse.
 - **Crane**: it lowers the car at the start and after a fall; in that case you release yourself with the turbo.
@@ -110,11 +112,11 @@ A 3D engine written in WebGL2 with no libraries: shadows, sky and clouds, fog, g
 
 All designed for this game.
 
-- **High Vineyard** (*Vigna Alta*, hills in the afternoon): a series of bumps and a huge crest just after the start.
-- **The Broken Bridge** (*Il Ponte Rotto*, canyon at sunset): two ramps over a gap, you need at least 30 m/s to make it across.
-- **Polar Night** (*Notte Polare*, snowy mountain at night): climbs and drops, a take-off into the dark and tight bumps.
-- **The Landslide** (*La Frana*, rock plateaus): two climbs, two plunges and a tight S-bend.
-- **The Lighthouse** (*Il Faro*, over the sea): long swells and a snapped pier.
+- **High Vineyard** (*Vigna Alta*, hills in the afternoon): a series of bumps, a huge crest and a road that twists left and right.
+- **The Broken Bridge** (*Il Ponte Rotto*, canyon at sunset): two flights over the void, take off at about 150 km/h.
+- **Polar Night** (*Notte Polare*, snowy mountain at night): climbs and drops, a take-off into the dark and tight twists.
+- **The Landslide** (*La Frana*, rock plateaus): a long climb, the biggest flight in the game and a tight S-bend.
+- **The Lighthouse** (*Il Faro*, over the sea): long swells and a snapped pier to jump.
 
 ---
 
