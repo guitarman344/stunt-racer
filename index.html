@@ -131,7 +131,8 @@ h2{font-family:var(--font-d);font-size:clamp(24px,6vw,38px);margin:0;letter-spac
       </div>
       <label class="opt"><input type="checkbox" id="assist" checked> Sterzo assistito: l'auto si raddrizza da sola quando non sterzi</label>
       <label class="opt"><input type="checkbox" id="latch" checked> Acceleratore inserito: tocca ↑ una volta e l'auto continua ad accelerare, ↓ lo stacca</label>
-      <div class="row"><button class="btn" id="go" type="button">PARTENZA</button><button class="btn ghost" id="toGarage" type="button">GARAGE</button></div>
+      <div class="row"><button class="btn" id="go" type="button">PARTENZA</button><button class="btn ghost" id="toGarage" type="button">GARAGE</button><button class="btn ghost" id="abtn" type="button">PROVA AUDIO</button></div>
+      <div id="atest" hidden><p class="sub" id="aq" role="status" style="color:var(--ink);margin-bottom:10px"></p><div class="row"><button class="btn" id="ayes" type="button">SÌ</button><button class="btn ghost" id="ano" type="button">NO</button></div></div>
       <p class="sub mycar">La tua auto: <span id="mycar"></span></p>
     </div>
   </div>
@@ -211,15 +212,22 @@ window.LANG_EN = {
   "VITTORIA": "YOU WIN",
   "RIPROVA": "RETRY",
   "PAUSA": "PAUSED",
+  "PROVA AUDIO": "TEST SOUND",
+  "SÌ": "YES",
+  "Senti i tre bip?": "Can you hear the three beeps?",
+  "Secondo modo: ora senti i tre bip?": "Second method: can you hear the three beeps now?",
+  "Perfetto, il gioco userà questo modo.": "Great, the game will use this method.",
+  "L'audio parte ma il telefono non lo fa uscire. Alza il volume mentre suonano i bip, togli il silenzioso, scollega il Bluetooth.": "The sound is playing but your phone isn't letting it out. Turn the volume up during the beeps, switch off silent mode, disconnect Bluetooth.",
+  "L'app blocca l'audio delle pagine. Apri il gioco in Safari o Chrome.": "The app is blocking page audio. Open the game in Safari or Chrome.",
   "☰ PAUSA": "☰ PAUSE",
   "RIPRENDI": "RESUME",
   "Vigna Alta": "High Vineyard",
   "Gobbe in serie e un dosso enorme poco dopo la partenza.": "A series of bumps and a huge crest just after the start.",
   "Il Ponte Rotto": "The Broken Bridge",
-  "Due voli sopra il canyon. Stacca sui 150 km/h: più piano cadi, più forte ti schianti.": "Two flights over the canyon. Take off at about 150 km/h: slower and you drop, faster and you crash down.",
+  "Il volo più lungo del gioco, 120 metri sopra il canyon. Stacca sui 155 km/h: più piano cadi, più forte ti schianti.": "The longest flight in the game, 120 metres over the canyon. Take off at about 155 km/h: slower and you drop, faster and you crash down.",
   "Notte Polare": "Polar Night",
   "La Frana": "The Landslide",
-  "Una salita di roccia e il volo più lungo del gioco. Poi una esse stretta e un altro tuffo.": "A climb up the rock and the longest flight in the game. Then a tight S-bend and another plunge.",
+  "Una lunga salita di roccia e un gran volo. Poi una esse stretta e un altro tuffo.": "A long climb up the rock and a huge flight. Then a tight S-bend and another plunge.",
   "Il Faro": "The Lighthouse",
   "Sul mare, da un isolotto all'altro: onde lunghe, un molo spezzato e l'ultimo strappo verso il faro.": "Over the sea, from islet to islet: long swells, a snapped pier and a last climb to the lighthouse.",
   "Saliscendi ghiacciati, uno stacco nel buio e un tratto di gobbe fitte.": "Icy climbs and drops, a take-off into the dark and a stretch of tight bumps.",
@@ -350,13 +358,13 @@ const TRACKS=[
  {id:'dorso',name:'Vigna Alta',desc:'Gobbe in serie e un dosso enorme poco dopo la partenza.',base:15,width:9,ai:50,
   pts:[[0,0],[120,0],[240,0],[360,0],[480,0],[590,60],[600,180],[600,300],[600,420],[520,510],[400,520],[280,520],[160,520],[40,520],[-80,470],[-110,360],[-110,240],[-110,120],[-80,30]],
   feats:[{t:'waves',u:.06,n:2,len:42,amp:4},{t:'hump',u:.40,len:74,amp:8},{t:'twist',u:.64,n:4,len:34,amp:.17},{t:'dip',u:.86,len:60,amp:-4}]},
- {id:'ponte',name:'Il Ponte Rotto',desc:'Due voli sopra il canyon. Stacca sui 150 km/h: più piano cadi, più forte ti schianti.',base:16,width:9,ai:50,start:4,
-  pts:[[0,0],[150,0],[300,0],[450,0],[600,0],[710,60],[740,180],[740,320],[740,460],[700,570],[590,620],[450,620],[300,620],[150,620],[20,600],[-90,520],[-120,400],[-120,270],[-120,140],[-90,40]],
-  feats:[{t:'volo',u:.08,up:95,amp:11,ks:.18,vd:41.5,xt:84,land:46},{t:'twist',u:.45,n:3,len:36,amp:.16},{t:'volo',u:.655,up:85,amp:9,ks:.17,vd:41,xt:78,land:44}]},
+ {id:'ponte',name:'Il Ponte Rotto',desc:'Il volo più lungo del gioco, 120 metri sopra il canyon. Stacca sui 155 km/h: più piano cadi, più forte ti schianti.',base:16,width:9,ai:50,start:6,
+  pts:[[0,0],[150,0],[300,0],[450,0],[600,0],[750,0],[900,0],[1010,60],[1040,180],[1040,320],[1040,460],[1000,570],[890,620],[750,620],[600,620],[450,620],[300,620],[150,620],[20,600],[-90,520],[-120,400],[-120,270],[-120,140],[-90,40]],
+  feats:[{t:'volo',u:.72,up:180,amp:25,ks:.26,vd:43,xt:140,land:58},{t:'twist',u:.45,n:3,len:36,amp:.16},{t:'volo',u:.25,up:130,amp:17,ks:.22,vd:42,xt:112,land:52}]},
  {id:'russe',name:'Notte Polare',desc:'Saliscendi ghiacciati, uno stacco nel buio e un tratto di gobbe fitte.',base:16,width:8.5,ai:49,
   pts:[[0,0],[150,0],[300,0],[450,0],[600,0],[720,50],[760,170],[760,320],[760,470],[740,600],[640,690],[500,700],[350,700],[200,700],[90,650],[60,540],[0,450],[-110,420],[-170,330],[-170,200],[-150,80],[-80,15]],
   feats:[{t:'waves',u:.04,n:3,len:50,amp:6},{t:'hump',u:.28,len:90,amp:11},{t:'kick',u:.50,len:55,amp:4.5},{t:'twist',u:.70,n:5,len:34,amp:.14},{t:'dip',u:.90,len:70,amp:-4}]},
- {id:'frana',name:'La Frana',desc:'Una salita di roccia e il volo più lungo del gioco. Poi una esse stretta e un altro tuffo.',base:14,width:9,ai:50,start:5,
+ {id:'frana',name:'La Frana',desc:'Una lunga salita di roccia e un gran volo. Poi una esse stretta e un altro tuffo.',base:14,width:9,ai:50,start:5,
   pts:[[0,0],[140,0],[280,0],[420,0],[560,0],[700,0],[830,20],[910,100],[890,210],[780,270],[720,360],[790,460],[790,570],[690,645],[520,650],[380,650],[240,650],[100,650],[-30,610],[-60,500],[20,410],[60,310],[-20,220],[-90,130],[-70,30]],
   feats:[{t:'volo',u:.06,up:165,amp:22,ks:.21,vd:42,xt:118,land:52},{t:'mesa',u:.56,up:75,flat:30,down:80,amp:12},{t:'twist',u:.85,n:3,len:34,amp:.15}]},
  {id:'faro',name:'Il Faro',desc:'Sul mare, da un isolotto all\'altro: onde lunghe, un molo spezzato e l\'ultimo strappo verso il faro.',base:15,width:9,ai:51,start:4,
@@ -1486,11 +1494,15 @@ function gearInfo(c){const top=(c.ph||PH_BASE).VMAX,v=c.v||0;let g=0;while(g<3&&
 let AC=null,eng=null,muted=false,NOISE=null,master=null;
 // Telefoni: l'audio va sbloccato con un tocco e può essere sospeso dal sistema, quindi si riprova a ogni tocco.
 // Su iPhone la sessione "playback" fa sentire il gioco anche con l'interruttore del silenzioso inserito.
-let keepEl=null;
+let keepEl=null,outNode=null,outMode=0,streamDest=null;try{outMode=localStorage.getItem('stuntracer.out')==='1'?1:0;}catch(e){}
+// Due uscite: 0 diretta, 1 attraverso un lettore audio della pagina (alcune app fanno sentire solo questo)
+function routeAudio(){if(!AC||!outNode)return;try{outNode.disconnect();}catch(e){}
+  if(outMode&&AC.createMediaStreamDestination){streamDest=streamDest||AC.createMediaStreamDestination();outNode.connect(streamDest);keepEl=keepEl||new Audio();keepEl.setAttribute('playsinline','');keepEl.loop=false;keepEl.srcObject=streamDest.stream;}
+  else{outNode.connect(AC.destination);if(keepEl&&keepEl.srcObject){keepEl.pause();keepEl=null;}}}
 function silentWav(){const n=4000,b=new DataView(new ArrayBuffer(44+n)),w=(o,t)=>{for(let i=0;i<t.length;i++)b.setUint8(o+i,t.charCodeAt(i));};w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,'data');b.setUint32(40,n,true);for(let i=0;i<n;i++)b.setUint8(44+i,128);return URL.createObjectURL(new Blob([b.buffer],{type:'audio/wav'}));}
 function unlockAudio(){
   ensureAudio();if(!AC)return;
-  try{if(navigator.audioSession)navigator.audioSession.type='playback';else if(isTouch&&!keepEl){keepEl=new Audio(silentWav());keepEl.loop=true;keepEl.setAttribute('playsinline','');}}catch(e){}
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';if(isTouch&&!keepEl){keepEl=new Audio(silentWav());keepEl.loop=true;keepEl.setAttribute('playsinline','');}}catch(e){}
   if(keepEl&&keepEl.paused&&!muted&&!document.hidden){const q=keepEl.play();if(q)q.catch(()=>{});}
   if(AC.state!=='running'){const q=AC.resume();if(q)q.catch(()=>{});}
 }
@@ -1498,8 +1510,8 @@ for(const ev of ['touchend','pointerup','click','keydown'])addEventListener(ev,u
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(keepEl)keepEl.pause();if(AC)AC.suspend().catch(()=>{});if(state.mode==='race'||state.mode==='count')setPause(true);}else if(AC)AC.resume().catch(()=>{});});
 function ensureAudio(){
   if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
-  master=AC.createGain();master.gain.value=isTouch?2.4:1;
-  const lim=AC.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=8;master.connect(lim);lim.connect(AC.destination);
+  master=AC.createGain();master.gain.value=isTouch?4:1;
+  const lim=AC.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=8;master.connect(lim);outNode=lim;routeAudio();
   const len=AC.sampleRate*2;NOISE=AC.createBuffer(1,len,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
   const noiseSrc=()=>{const n=AC.createBufferSource();n.buffer=NOISE;n.loop=true;n.start();return n;};
   // motore: due oscillatori + filtro che si apre col gas
@@ -1514,6 +1526,19 @@ function ensureAudio(){
   const wn=noiseSrc(),wb=AC.createBiquadFilter(),wg=AC.createGain();wb.type='bandpass';wb.frequency.value=500;wb.Q.value=0.6;wg.gain.value=0;wn.connect(wb);wb.connect(wg);wg.connect(master);
   eng={o1,o2,lp,g,tb,tg,rb,rg,wb,wg};
 }
+// prova guidata: tre bip forti, poi si chiede se si sono sentiti
+function beeps(){if(!AC)return;for(let k=0;k<3;k++){const t=AC.currentTime+.15+k*.4,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=[660,880,1175][k];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.setValueAtTime(.35,t+.22);g.gain.linearRampToValueAtTime(0,t+.26);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3);}}
+let testStep=0;
+function audioTest(){const q=document.getElementById('aq');if(muted)toggleMute();unlockAudio();beeps();
+  document.getElementById('atest').hidden=false;document.getElementById('ayes').hidden=document.getElementById('ano').hidden=false;q.textContent=testStep?'Secondo modo: ora senti i tre bip?':'Senti i tre bip?';}
+function audioAnswer(ok){const q=document.getElementById('aq');
+  if(ok){q.textContent='Perfetto, il gioco userà questo modo.';try{localStorage.setItem('stuntracer.out',outMode?'1':'0');}catch(e){}}
+  else if(!testStep){testStep=1;outMode^=1;routeAudio();audioTest();return;}
+  else{q.textContent=(AC&&AC.state==='running'?'L\'audio parte ma il telefono non lo fa uscire. Alza il volume mentre suonano i bip, togli il silenzioso, scollega il Bluetooth.':'L\'app blocca l\'audio delle pagine. Apri il gioco in Safari o Chrome.');}
+  testStep=0;document.getElementById('ayes').hidden=document.getElementById('ano').hidden=true;}
+document.getElementById('abtn').addEventListener('click',()=>{testStep=0;audioTest();});
+document.getElementById('ayes').addEventListener('click',()=>audioAnswer(true));document.getElementById('ano').addEventListener('click',()=>audioAnswer(false));
+
 function engineSound(c,on,boost,gas){if(!eng)return;const t=AC.currentTime,v=c.v||0;
   const rpm=gearInfo(c).rpm;
   const f=(40+rpm*112+(boost?14:0))*(isTouch?2:1);
@@ -1550,6 +1575,7 @@ function msg(text,dur,col){state.msgs=[{text:Lang.t(text),dur,t:dur,col:col||'#f
 let assist=true;try{assist=localStorage.getItem('stuntracer.assist')!=='0';}catch(e){}
 {const el=document.getElementById('assist');el.checked=assist;el.addEventListener('change',()=>{assist=el.checked;try{localStorage.setItem('stuntracer.assist',assist?'1':'0');}catch(e){}});}
 let best={};try{best=JSON.parse(localStorage.getItem('stuntracer.best2')||'{}')||{};}catch(e){best={};}
+if(best.v!==3){delete best.ponte;best.v=3;} // il Ponte Rotto è stato allungato: il vecchio record non vale più
 function saveBest(){try{localStorage.setItem('stuntracer.best2',JSON.stringify(best));}catch(e){}}
 const fmt=t=>{if(t==null||!isFinite(t))return '--:--.--';const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2);};
 

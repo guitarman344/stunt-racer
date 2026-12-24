@@ -52,9 +52,9 @@ Motore 3D scritto in WebGL2 senza librerie: ombre, cielo e nuvole, nebbia, bagli
 Tutte disegnate per questo gioco.
 
 - **Vigna Alta** (colline al pomeriggio): gobbe in serie, un dosso enorme e una strada che si torce a destra e a sinistra.
-- **Il Ponte Rotto** (canyon al tramonto): due voli sul vuoto, si stacca sui 150 km/h.
+- **Il Ponte Rotto** (canyon al tramonto): due voli sul vuoto, il più grande di circa 120 metri; si stacca sui 155 km/h.
 - **Notte Polare** (montagna innevata di notte): saliscendi, uno stacco nel buio e ondulazioni fitte.
-- **La Frana** (altipiani di roccia): una lunga salita, il volo più grande del gioco e una esse stretta.
+- **La Frana** (altipiani di roccia): una lunga salita, un gran volo e una esse stretta.
 - **Il Faro** (sul mare): onde lunghe e un molo spezzato da saltare.
 
 ---
@@ -113,9 +113,9 @@ A 3D engine written in WebGL2 with no libraries: shadows, sky and clouds, fog, g
 All designed for this game.
 
 - **High Vineyard** (*Vigna Alta*, hills in the afternoon): a series of bumps, a huge crest and a road that twists left and right.
-- **The Broken Bridge** (*Il Ponte Rotto*, canyon at sunset): two flights over the void, take off at about 150 km/h.
+- **The Broken Bridge** (*Il Ponte Rotto*, canyon at sunset): two flights over the void, the biggest about 120 metres; take off at about 155 km/h.
 - **Polar Night** (*Notte Polare*, snowy mountain at night): climbs and drops, a take-off into the dark and tight twists.
-- **The Landslide** (*La Frana*, rock plateaus): a long climb, the biggest flight in the game and a tight S-bend.
+- **The Landslide** (*La Frana*, rock plateaus): a long climb, a huge flight and a tight S-bend.
 - **The Lighthouse** (*Il Faro*, over the sea): long swells and a snapped pier to jump.
 
 ---
